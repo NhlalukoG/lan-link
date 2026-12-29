@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/
+*.deb
+*.pem
+*.key
+local.token
+.idea/
+*.iml
+app/.dart_tool/
+app/build/
+app/android/local.properties
+app/android/.gradle/
+app/linux/flutter/ephemeral/
+

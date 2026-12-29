@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=LanLink
+Comment=Same-WiFi access to this machine from Android
+Exec=env LANLINK_ROOT=/opt/lan-link /opt/lan-link/gui/lan_link
+Icon=lan-link
+Terminal=false
+Categories=Network;FileTransfer;
+StartupWMClass=dev.nhlaluko.lan_link
+Keywords=lan;files;android;wifi;

@@ -1,0 +1,14 @@
+[Unit]
+Description=LanLink LAN daemon
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+Environment=LANLINK_ROOT=/opt/lan-link
+ExecStart=/opt/lan-link/lan-link serve
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target
