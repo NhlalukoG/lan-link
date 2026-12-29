@@ -1,8 +1,26 @@
 # LanLink
 
-Same-WiFi access to a Linux machine from Android. The daemon and both clients live in this repo. The file root defaults to `~`.
+How to connect to a Linux machine from Android on the same WiFi.
 
-The Linux side runs a TLS daemon on `:8743`. The phone logs in with the real Linux username and password, then browses `~`, edits text, transfers files, and opens a PTY. This is a LAN tool. Do not publish the port to the internet.
+LanLink runs a TLS daemon on the Linux machine. The phone discovers that machine, signs in with the real Linux username and password, then browses `~`, transfers files, and opens a terminal. The file root defaults to `~`. This is a LAN tool. Do not publish port `8743` to the internet.
+
+Product page: https://nhlalukog.github.io/lan-link/  
+Packages: https://github.com/NhlalukoG/lan-link/releases/latest
+
+## Download v1.2.0
+
+| Package | File |
+|---|---|
+| Linux amd64 | [`lan-link_1.2.0_amd64.deb`](https://github.com/NhlalukoG/lan-link/releases/download/v1.2.0/lan-link_1.2.0_amd64.deb) |
+| Android | [`lan-link-1.2.0.apk`](https://github.com/NhlalukoG/lan-link/releases/download/v1.2.0/lan-link-1.2.0.apk) |
+
+```bash
+sudo dpkg -i lan-link_1.2.0_amd64.deb
+lan-link setup
+lan-link-gui
+```
+
+Then install the APK on the phone, join the same WiFi, pick the machine or type `IP:8743`, and sign in.
 
 ## Stack
 
@@ -24,22 +42,17 @@ No password, token, cert, or machine path is baked into the source. Runtime stat
 lan-link              CLI: serve / setup / status / publish-apk
 daemon/               Python server
 app/                  Flutter Linux + Android
+docs/                 product page
 systemd/              user unit template
 packaging/            .deb builder, desktop file, icons
+FEATURES.md           shipped vs next, used when cutting a release
 ```
 
-## Install the .deb
+## Install from source
 
 ```bash
 ./packaging/build-deb.sh
 sudo dpkg -i dist/lan-link_*_amd64.deb
-```
-
-Then:
-
-```bash
-lan-link setup
-lan-link-gui
 ```
 
 `setup` writes `~/.config/lan-link/`, a local cert, and the user unit. If UFW or firewalld is up, it asks for admin and allows TCP `8743`. The served tree is the current user's home unless `LANLINK_HOME` is set.
@@ -67,12 +80,12 @@ flutter run -d linux
 
 Default URL: `https://<lan-ip>:8743`
 
-## Android
+## Android from source
 
 ```bash
 cd app
-flutter build apk --debug
-adb install -r build/app/outputs/flutter-apk/app-debug.apk
+flutter build apk --release
+adb install -r build/app/outputs/flutter-apk/app-release.apk
 ```
 
 The app probes the last host and LAN discovery. Confirm the cert fingerprint if it is new, then log in. Downloads go to the public Downloads folder, so the system file browser can open them.
@@ -80,8 +93,8 @@ The app probes the last host and LAN discovery. Confirm the cert fingerprint if 
 ## Android updates
 
 ```bash
-cd app && flutter build apk --debug
-../lan-link publish-apk build/app/outputs/flutter-apk/app-debug.apk --notes "What changed"
+cd app && flutter build apk --release
+../lan-link publish-apk build/app/outputs/flutter-apk/app-release.apk --notes "What changed"
 ```
 
 `GET /api/updates/latest` is unauthenticated on the LAN so a phone can pull a newer APK after it finds the host. The client caches the APK and shows a progress bar before the installer.
@@ -92,6 +105,10 @@ cd app && flutter build apk --debug
 PYTHONPATH=daemon python3 -m unittest discover -s daemon/tests -v
 cd app && flutter test
 ```
+
+## Next versions
+
+See [FEATURES.md](FEATURES.md) for the shipped list and the work queued for later releases.
 
 ## License
 

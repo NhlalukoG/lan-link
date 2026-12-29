@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LanLink — How to connect to a Linux machine from Android</title>
+    <meta
+      name="description"
+      content="Connect to a Linux machine from your Android phone on the same WiFi. LanLink logs in with the real Linux account, browses ~, transfers files, and opens a terminal. No cloud account."
+    />
+    <meta name="keywords" content="connect to a linux machine, android linux file transfer, same wifi, lanlink, browse linux home from phone" />
+    <link rel="canonical" href="https://nhlalukog.github.io/lan-link/" />
+    <meta property="og:title" content="LanLink — Connect to a Linux machine from Android" />
+    <meta
+      property="og:description"
+      content="Same-WiFi access to a Linux machine. Install the .deb, open the Android app, sign in with the Linux account."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://nhlalukog.github.io/lan-link/" />
+    <meta property="og:image" content="https://nhlalukog.github.io/lan-link/assets/logo.png" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="assets/logo.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "LanLink",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Linux, Android",
+        "description": "Connect to a Linux machine from Android on the same WiFi. Browse the home directory, transfer files, and open a terminal.",
+        "url": "https://nhlalukog.github.io/lan-link/",
+        "downloadUrl": "https://github.com/NhlalukoG/lan-link/releases/latest",
+        "softwareVersion": "1.2.0",
+        "license": "https://opensource.org/licenses/MIT",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I connect to a Linux machine from my phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Install the LanLink .deb on the Linux machine, run lan-link setup, install the Android APK, join the same WiFi, pick the discovered machine or type IP:8743, then sign in with the Linux username and password."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does LanLink work over the internet?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Version 1 is a LAN tool. Both devices must be on the same WiFi. Do not publish port 8743 to the internet."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What can I do after I connect?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Browse the Linux home directory, filter the current folder, download files to the phone Downloads folder, edit text, and open a PTY terminal."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="#top">
+          <img src="assets/logo.png" alt="LanLink logo" />
+          LanLink
+        </a>
+        <nav>
+          <a href="#connect">Connect</a>
+          <a href="#screens">Screens</a>
+          <a href="#download">Download</a>
+          <a class="btn btn-primary" href="https://github.com/NhlalukoG/lan-link/releases/latest">Get v1.2.0</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero wrap">
+        <div class="hero-grid">
+          <div>
+            <p class="kicker">Same WiFi · Linux + Android</p>
+            <h1>How to connect to a Linux machine from your phone.</h1>
+            <p class="lead">
+              LanLink puts the Linux home directory on Android. Install the daemon, open the app, sign in with the real Linux account, then browse files, pull downloads, and open a terminal. No cloud hop.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#download">Download the packages</a>
+              <a class="btn btn-ghost" href="https://github.com/NhlalukoG/lan-link">View the source</a>
+            </div>
+            <p class="meta">TLS on the LAN · PAM login · file root defaults to <span class="mono">~</span> · MIT</p>
+          </div>
+          <div class="stage">
+            <figure class="linux-shot">
+              <img src="assets/screens/linux-files.png" alt="LanLink Linux file browser showing the home directory" />
+            </figure>
+            <figure class="phone-shot">
+              <img src="assets/screens/android-files.jpg" alt="Android app browsing the same Linux home directory" />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section wrap" id="connect">
+        <div class="section-head">
+          <p class="kicker">Connect</p>
+          <h2>Three steps on the same network.</h2>
+          <p>This is the v1 path. The phone and the Linux machine have to share WiFi. Port 8743 stays on the LAN.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <h3>Install the Linux side</h3>
+            <p>Install the <span class="mono">.deb</span>, then run <span class="mono">lan-link setup</span> and <span class="mono">lan-link-gui</span>. The tray icon turns the daemon on and off.</p>
+          </article>
+          <article class="step">
+            <h3>Open the Android app</h3>
+            <p>Install the APK. LanLink probes the last host and listens for the LAN beacon. Pick the machine, or type <span class="mono">IP:8743</span>.</p>
+          </article>
+          <article class="step">
+            <h3>Sign in with Linux</h3>
+            <p>Use the real Linux username and password. After the first cert pin, the phone keeps a session token and opens <span class="mono">~</span>.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section wrap">
+        <div class="section-head">
+          <p class="kicker">What you get</p>
+          <h2>The machine, not a sync folder.</h2>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <h3>Browse ~</h3>
+            <p>Walk Desktop, Documents, Downloads, and the rest of the home tree. Filter the current folder. Sort the listing.</p>
+          </article>
+          <article class="card">
+            <h3>Pull files to the phone</h3>
+            <p>Downloads land in the public Downloads folder, so the Android file browser can open them. Progress stays on screen.</p>
+          </article>
+          <article class="card">
+            <h3>Linux account, not a new login</h3>
+            <p>Auth is PAM. Secrets under <span class="mono">~/.ssh</span>, <span class="mono">~/.aws</span>, <span class="mono">.env*</span>, and key files stay denied.</p>
+          </article>
+          <article class="card">
+            <h3>Find the machine</h3>
+            <p>UDP beacon on 8744, plus optional Avahi. If discovery is quiet, type the LAN address.</p>
+          </article>
+          <article class="card">
+            <h3>Tray on the laptop</h3>
+            <p>The Linux GUI sits in the top bar. Hover for on/off. Close hides the window. Quit leaves from the tray.</p>
+          </article>
+          <article class="card">
+            <h3>LAN APK updates</h3>
+            <p>The daemon can serve a newer APK on the LAN. The phone caches it and shows progress before the installer.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section wrap" id="screens">
+        <div class="section-head">
+          <p class="kicker">Screens</p>
+          <h2>Android app and the local Linux tool.</h2>
+          <p>These are the shipping clients. Same dark chrome, same cyan action color.</p>
+        </div>
+        <div class="shots">
+          <figure class="shot span-4 phone-frame">
+            <img src="assets/screens/android-splash.jpg" alt="LanLink Android splash screen" />
+            <figcaption>Android launch</figcaption>
+          </figure>
+          <figure class="shot span-4 phone-frame">
+            <img src="assets/screens/android-login.jpg" alt="LanLink Android sign-in with the Linux username and password" />
+            <figcaption>Linux account sign-in</figcaption>
+          </figure>
+          <figure class="shot span-4 phone-frame">
+            <img src="assets/screens/android-files.jpg" alt="Android file browser showing the Linux home folders" />
+            <figcaption>Home directory on the phone</figcaption>
+          </figure>
+          <figure class="shot span-4 phone-frame">
+            <img src="assets/screens/android-download.jpg" alt="Android download progress while pulling a file from Linux" />
+            <figcaption>Download progress</figcaption>
+          </figure>
+          <figure class="shot span-8">
+            <img src="assets/screens/linux-files.png" alt="LanLink Linux file browser" />
+            <figcaption>Linux client, Files</figcaption>
+          </figure>
+          <figure class="shot span-7">
+            <img src="assets/screens/linux-filter.png" alt="LanLink Linux current-folder filter" />
+            <figcaption>Filter stays in the current folder</figcaption>
+          </figure>
+          <figure class="shot span-5">
+            <img src="assets/screens/linux-tray.png" alt="LanLink tray menu with Turn off, Open LanLink, and Quit" />
+            <figcaption>Top-bar tray</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section wrap" id="download">
+        <div class="section-head">
+          <p class="kicker">v1.2.0</p>
+          <h2>Install the packages.</h2>
+          <p>amd64 Debian package for the Linux machine. Android APK for the phone. Both come from the GitHub release.</p>
+        </div>
+        <div class="downloads">
+          <article class="download">
+            <h3>Linux .deb</h3>
+            <p>Installs under <span class="mono">/opt/lan-link</span>, adds <span class="mono">lan-link</span> and <span class="mono">lan-link-gui</span>, and defaults the file root to <span class="mono">~</span>.</p>
+            <p class="mono">sudo dpkg -i lan-link_1.2.0_amd64.deb</p>
+            <a class="btn btn-primary" href="https://github.com/NhlalukoG/lan-link/releases/download/v1.2.0/lan-link_1.2.0_amd64.deb">Download lan-link_1.2.0_amd64.deb</a>
+          </article>
+          <article class="download">
+            <h3>Android APK</h3>
+            <p>Sideload the APK, allow installs from this source, then connect on the same WiFi. Package id <span class="mono">dev.nhlaluko.lan_link</span>.</p>
+            <p class="mono">adb install -r lan-link-1.2.0.apk</p>
+            <a class="btn btn-primary" href="https://github.com/NhlalukoG/lan-link/releases/download/v1.2.0/lan-link-1.2.0.apk">Download lan-link-1.2.0.apk</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="section wrap faq" id="faq">
+        <div class="section-head">
+          <p class="kicker">FAQ</p>
+          <h2>Connect questions.</h2>
+        </div>
+        <details open>
+          <summary>How do I connect to a Linux machine from Android?</summary>
+          <p>Put both devices on the same WiFi. Install the LanLink .deb on Linux and the APK on the phone. Open LanLink, pick the discovered machine or type its LAN IP with port 8743, confirm the cert fingerprint, then sign in with the Linux username and password.</p>
+        </details>
+        <details>
+          <summary>Is this SSH?</summary>
+          <p>No. SSH is the usual way to open a remote shell. LanLink is a same-WiFi app for browsing the Linux home directory, moving files, and opening a PTY from Android or the Linux GUI.</p>
+        </details>
+        <details>
+          <summary>Can I use this over the internet?</summary>
+          <p>Not in v1. LanLink is a LAN tool. Do not publish port 8743. Remote access through a private server is on the later feature list.</p>
+        </details>
+        <details>
+          <summary>Where do phone downloads go?</summary>
+          <p>The public Downloads folder, so the system file browser can open them.</p>
+        </details>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <span>LanLink 1.2.0 · MIT</span>
+        <span>
+          <a href="https://github.com/NhlalukoG/lan-link">GitHub</a>
+          ·
+          <a href="https://github.com/NhlalukoG/lan-link/releases">Releases</a>
+          ·
+          <a href="https://github.com/NhlalukoG/lan-link/blob/main/FEATURES.md">Features</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>

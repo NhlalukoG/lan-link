@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nhlalukog.github.io/lan-link/sitemap.xml

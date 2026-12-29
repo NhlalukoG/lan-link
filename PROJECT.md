@@ -7,7 +7,7 @@ Last updated: 2026-12-29
 
 | | |
 |---|---|
-| **Status** | 1.2.0 — tray toggle, `.deb`, Downloads, LAN updates |
+| **Status** | 1.2.0 — public repo, packages, product page |
 | **Path** | repo root |
 | **Linux** | Flutter GUI + Python daemon on `:8743` |
 | **Android** | Flutter client `dev.nhlaluko.lan_link` |
@@ -51,6 +51,7 @@ cd app && flutter build apk --debug
 | LL7 | LAN discovery probe + APK update endpoint/cache | Done |
 | LL8 | Top-bar tray on/off | Done |
 | LL9 | Installable `.deb`, root defaults to `~` | Done |
+| LL10 | Public repo, GitHub release packages, product page | Done |
 
 ## Agent rule
 
